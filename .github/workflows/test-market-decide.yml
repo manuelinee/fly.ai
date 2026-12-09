@@ -12,7 +12,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install test dependencies
-        run: pip install requests supabase python-dotenv numpy
+        run: pip install requests supabase python-dotenv numpy numba
       - name: Run decide dead-coin tests
         run: cd flybook/worker && python -m unittest test_market_decide -v
       - name: Run existing autopilot tests
