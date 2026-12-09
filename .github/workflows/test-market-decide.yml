@@ -1,0 +1,19 @@
+name: test-market-decide
+on:
+  push:
+    branches: [tmp-test-decide-dead-coin-ci]
+  workflow_dispatch:
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test dependencies
+        run: pip install requests supabase python-dotenv
+      - name: Run decide dead-coin tests
+        run: cd flybook/worker && python -m unittest test_market_decide -v
+      - name: Run existing autopilot tests
+        run: cd flybook/worker && python -m unittest test_autopilot -v
