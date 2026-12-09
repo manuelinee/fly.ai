@@ -1,0 +1,18 @@
+# Temporary verification workflow (NOT part of the PR): runs the new
+# flybook/worker tests on this branch only, so the PR gets a real green CI run.
+# The repo has no PR-triggered test workflow (only flypet.yml, tag-triggered).
+name: test-launches
+on:
+  workflow_dispatch:
+  push:
+    branches: [tmp-test-launches-ci]
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: cd flybook/worker && python -m unittest test_launches test_autopilot -v
