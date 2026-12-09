@@ -1,0 +1,23 @@
+name: test-worker-decide
+
+# Temporary CI for PR #333 amend v2 (dead-plus-live decide fix).
+# Disposable branch only; do NOT merge this workflow into the PR.
+on:
+  push:
+    branches: [ci/test-worker-decide-dead-coin]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test dependencies
+        run: pip install numpy numba scipy
+      - name: Run market decide tests
+        run: cd flybook/worker && python -m unittest test_market_decide -v
+      - name: Run autopilot tests
+        run: cd flybook/worker && python -m unittest test_autopilot -v
